@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS games (
+    game_id        BIGINT PRIMARY KEY,
+    title          TEXT NOT NULL,
+    url            TEXT NOT NULL,
+    author         TEXT NOT NULL,
+    description    TEXT NOT NULL,
+    genre          TEXT NOT NULL,
+    source_genre   TEXT NOT NULL,
+    price_usd      NUMERIC(8, 2) NOT NULL,
+    is_free        BOOLEAN NOT NULL,
+    discount_pct   SMALLINT NOT NULL,
+    rating         NUMERIC(3, 2) NOT NULL,
+    rating_count   INTEGER NOT NULL,
+    windows        BOOLEAN NOT NULL,
+    macos          BOOLEAN NOT NULL,
+    linux          BOOLEAN NOT NULL,
+    android        BOOLEAN NOT NULL,
+    web            BOOLEAN NOT NULL,
+    platform_count SMALLINT NOT NULL,
+    scraped_at     TIMESTAMPTZ NOT NULL
+);
