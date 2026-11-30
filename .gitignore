@@ -5,3 +5,4 @@ data/*.json
 data/*.csv
 .venv/
 .env
+analysis/*.csv

@@ -37,7 +37,7 @@ default_args = {
 with DAG(
     dag_id="itch_games_pipeline",
     default_args=default_args,
-    start_date=datetime(2026, 11, 30, 0, 0, 0),
+    start_date=datetime(2026, 11, 29, 0, 0, 0),
     schedule="@daily",
     catchup=True, # run backfills
     max_active_runs=1,
