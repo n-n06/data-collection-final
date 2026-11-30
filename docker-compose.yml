@@ -2,19 +2,14 @@ x-airflow-common: &airflow-common
   build: .
   image: itch-airflow:latest
   user: "${AIRFLOW_UID:-50000}:0"
+  env_file:
+    - ./.env
   environment: &airflow-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow_pw@postgres:5432/airflow
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
-    AIRFLOW__WEBSERVER__SECRET_KEY: itch-secret
     PYTHONPATH: /opt/airflow
-    ITCH_DATA_DIR: /opt/airflow/data
-    ITCH_IO_DB_HOST: ${ITCH_DB_HOST}
-    ITCH_IO_DB_PORT: ${ITCH_DB_PORT}
-    ITCH_IO_DB_NAME: ${ITCH_DB_NAME}
-    ITCH_IO_DB_USER: ${ITCH_IO_DB_USER}
-    ITCH_IO_DB_PASSWORD: ${ITCH_IO_DB_PASSWORD}
+    ITCH_IO_DATA_DIR: /opt/airflow/data
   volumes:
     - ./airflow_dag.py:/opt/airflow/dags/airflow_dag.py:z
     - ./src:/opt/airflow/src:z
