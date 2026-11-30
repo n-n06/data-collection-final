@@ -10,6 +10,9 @@ log = logging.getLogger(__name__)
 
 
 def create_table(conn):
+    """
+    Run DDL command stored as SQL script to create the table
+    """
     with conn.cursor() as cur:
         cur.execute(SCHEMA_FILE.read_text())
     conn.commit()
@@ -18,6 +21,9 @@ def create_table(conn):
 
 def load(input_path=CLEAN_FILE):
     df = pd.read_csv(input_path, parse_dates=["scraped_at"], keep_default_na=False).astype(object)
+
+    # the query is an upsert - insert unless the same game id exists
+    # in that case - update all columns
     columns = list(df.columns)
     updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in columns if c != "game_id")
     query = (
@@ -25,6 +31,7 @@ def load(input_path=CLEAN_FILE):
         f"ON CONFLICT (game_id) DO UPDATE SET {updates}"
     )
 
+    # connect to postgres
     conn = psycopg2.connect(**DB)
     try:
         create_table(conn)

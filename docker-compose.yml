@@ -10,11 +10,11 @@ x-airflow-common: &airflow-common
     AIRFLOW__WEBSERVER__SECRET_KEY: itch-secret
     PYTHONPATH: /opt/airflow
     ITCH_DATA_DIR: /opt/airflow/data
-    ITCH_DB_HOST: postgres
-    ITCH_DB_PORT: 5432
-    ITCH_DB_NAME: itch
-    ITCH_DB_USER: airflow
-    ITCH_DB_PASSWORD: airflow_pw
+    ITCH_IO_DB_HOST: ${ITCH_DB_HOST}
+    ITCH_IO_DB_PORT: ${ITCH_DB_PORT}
+    ITCH_IO_DB_NAME: ${ITCH_DB_NAME}
+    ITCH_IO_DB_USER: ${ITCH_IO_DB_USER}
+    ITCH_IO_DB_PASSWORD: ${ITCH_IO_DB_PASSWORD}
   volumes:
     - ./airflow_dag.py:/opt/airflow/dags/airflow_dag.py:z
     - ./src:/opt/airflow/src:z
@@ -28,10 +28,8 @@ x-airflow-common: &airflow-common
 services:
   postgres:
     image: postgres:16
-    environment:
-      POSTGRES_USER: airflow
-      POSTGRES_PASSWORD: airflow_pw
-      POSTGRES_DB: airflow
+    env_file:
+      - ./.env
     ports:
       - "5432:5432"
     volumes:

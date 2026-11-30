@@ -1,1 +1,1 @@
-CREATE DATABASE itch;
+CREATE DATABASE itch_io_games;
