@@ -25,7 +25,7 @@ def clean_task(ti):
 
 def load_task(ti):
     total = load(ti.xcom_pull(task_ids="clean"))
-    log.info("loading finished, %d rows in games table", total)
+    log.info("loading finished, %d rows in albums table", total)
 
 
 default_args = {
@@ -35,13 +35,13 @@ default_args = {
 }
 
 with DAG(
-    dag_id="itch_games_pipeline",
+    dag_id="vocadb_albums_pipeline",
     default_args=default_args,
     start_date=datetime(2026, 11, 29, 0, 0, 0),
     schedule="@daily",
     catchup=True, # run backfills
     max_active_runs=1,
-    tags=["itch.io", "scraping"],
+    tags=["vocadb", "scraping"],
 ) as dag:
     scrape_op = PythonOperator(task_id="scrape", python_callable=scrape_task, execution_timeout=timedelta(minutes=30))
     clean_op = PythonOperator(task_id="clean", python_callable=clean_task)

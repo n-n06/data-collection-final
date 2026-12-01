@@ -1,16 +1,16 @@
-# itch.io Games Pipeline
+# VocaDB Albums Pipeline
 
-Scrapes indie games from [itch.io](https://itch.io/games/top-rated), cleans them and loads them into PostgreSQL, orchestrated daily by Apache Airflow.
+Scrapes Vocaloid albums from [VocaDB](https://vocadb.net), cleans them and loads them into PostgreSQL, orchestrated daily by Apache Airflow.
 
 ## Website
-itch.io is an indie game marketplace. Its browse pages are rendered with JavaScript and load more games through infinite scroll. The scraper uses headless Chromium (Playwright) to scroll the top-rated list of 10 genres and collects title, author, genre, price, discount, rating, rating count and supported platforms.
+VocaDB is a community database of Vocaloid and other voice-synthesizer music. Its search page is a JavaScript single-page app: the album table is rendered in the browser and pages are switched with the pagination buttons without reloading the page. The scraper uses headless Chromium (Playwright) to open the album search sorted by total rating, reads the table and clicks **Next** until 300 albums are collected. For each album it collects the name, English name, producers, vocalists, disc type, release date, event, rating and number of votes.
 
 ## Structure
 ```
 airflow_dag.py           Airflow DAG: scrape -> clean -> load (@daily, 2 retries)
-src/scraper.py           Playwright scraper        -> data/raw_games.json
-src/cleaner.py           pandas cleaning           -> data/clean_games.csv
-src/loader.py            upsert into table `games`
+src/scraper.py           Playwright scraper        -> data/raw_albums.json
+src/cleaner.py           pandas cleaning           -> data/clean_albums.csv
+src/loader.py            upsert into table `albums`
 sql/schema.sql           table schema
 docker/init-db.sql       creates the scraped data database
 docker-compose.yml       Postgres + Airflow (webserver, scheduler)
@@ -23,7 +23,7 @@ Requirements: Docker with Docker Compose.
 1. Create `.env` from the template and replace every `change_me`:
    ```bash
    cp .env.example .env
-   openssl rand -hex 16   # use for POSTGRES_PASSWORD / ITCH_IO_DB_PASSWORD (same value) and in SQL_ALCHEMY_CONN
+   openssl rand -hex 16   # use for POSTGRES_PASSWORD / VOCADB_DB_PASSWORD (same value) and in SQL_ALCHEMY_CONN
    openssl rand -hex 32   # use for AIRFLOW__WEBSERVER__SECRET_KEY
    ```
    Set `AIRFLOW_UID` to the output of `id -u`.
@@ -34,15 +34,15 @@ Requirements: Docker with Docker Compose.
    ```
    The first build takes a few minutes (Chromium is installed into the Airflow image).
 
-3. Open http://localhost:8080 (login `admin` / `admin`). The DAG `itch_games_pipeline` is unpaused on startup and immediately runs once. To start another run:
+3. Open http://localhost:8080 (login `admin` / `admin`). The DAG `vocadb_albums_pipeline` is unpaused on startup and immediately runs once. To start another run:
    ```bash
-   docker compose exec airflow-scheduler airflow dags trigger itch_games_pipeline
+   docker compose exec airflow-scheduler airflow dags trigger vocadb_albums_pipeline
    ```
 
 4. Check the result:
    ```bash
-   docker compose exec airflow-scheduler airflow dags list-runs -d itch_games_pipeline
-   docker compose exec postgres psql -U airflow -d itch_io_games -c "SELECT COUNT(*) FROM games;"
+   docker compose exec airflow-scheduler airflow dags list-runs -d vocadb_albums_pipeline
+   docker compose exec postgres psql -U airflow -d vocadb_albums -c "SELECT COUNT(*) FROM albums;"
    ```
 
 Stop with `docker compose down` (add `-v` to also delete the database).
@@ -56,15 +56,15 @@ docker compose exec airflow-scheduler python -m src.loader
 ```
 
 ## Expected output
-- `data/raw_games.json` — ~720 raw records (72 per genre)
-- `data/clean_games.csv` — ~540 unique games after cleaning
-- table `games` in the `itch_io_games` database with the same rows
-- task logs in `logs/dag_id=itch_games_pipeline/`
+- `data/raw_albums.json` — 300 raw records (30 pages × 10 albums)
+- `data/clean_albums.csv` — 300 unique albums after cleaning
+- table `albums` in the `vocadb_albums` database with the same rows
+- task logs in `logs/dag_id=vocadb_albums_pipeline/`
 
 ## Analysis
-The notebook reads `clean_games.csv` from its working directory. In Google Colab, upload `data/clean_games.csv` via the Files panel and run all cells. Locally:
+The notebook reads `clean_albums.csv` from its working directory. In Google Colab, upload `data/clean_albums.csv` via the Files panel and run all cells. Locally:
 ```bash
 pip install -r analysis/requirements.txt
-cp data/clean_games.csv analysis/
+cp data/clean_albums.csv analysis/
 jupyter notebook analysis/analysis.ipynb
 ```

@@ -16,19 +16,20 @@ def create_table(conn):
     with conn.cursor() as cur:
         cur.execute(SCHEMA_FILE.read_text())
     conn.commit()
-    log.info("table games is ready")
+    log.info("table albums is ready")
 
 
 def load(input_path=CLEAN_FILE):
-    df = pd.read_csv(input_path, parse_dates=["scraped_at"], keep_default_na=False).astype(object)
+    df = pd.read_csv(input_path, parse_dates=["release_date", "scraped_at"])
+    df = df.astype(object).where(df.notna(), None)
 
-    # the query is an upsert - insert unless the same game id exists
+    # the query is an upsert - insert unless the same album id exists
     # in that case - update all columns
     columns = list(df.columns)
-    updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in columns if c != "game_id")
+    updates = ", ".join(f"{c} = EXCLUDED.{c}" for c in columns if c != "album_id")
     query = (
-        f"INSERT INTO games ({', '.join(columns)}) VALUES %s "
-        f"ON CONFLICT (game_id) DO UPDATE SET {updates}"
+        f"INSERT INTO albums ({', '.join(columns)}) VALUES %s "
+        f"ON CONFLICT (album_id) DO UPDATE SET {updates}"
     )
 
     # connect to postgres
@@ -37,13 +38,13 @@ def load(input_path=CLEAN_FILE):
         create_table(conn)
         with conn.cursor() as cur:
             execute_values(cur, query, df.itertuples(index=False, name=None))
-            cur.execute("SELECT COUNT(*) FROM games")
+            cur.execute("SELECT COUNT(*) FROM albums")
             total = cur.fetchone()[0]
         conn.commit()
     finally:
         conn.close()
 
-    log.info("upserted %d records, table games now has %d rows", len(df), total)
+    log.info("upserted %d records, table albums now has %d rows", len(df), total)
     return total
 
 

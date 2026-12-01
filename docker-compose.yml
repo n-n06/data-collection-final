@@ -1,6 +1,6 @@
 x-airflow-common: &airflow-common
   build: .
-  image: itch-airflow:latest
+  image: vocadb-airflow:latest
   user: "${AIRFLOW_UID:-50000}:0"
   env_file:
     - ./.env
@@ -9,7 +9,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
     PYTHONPATH: /opt/airflow
-    ITCH_IO_DATA_DIR: /opt/airflow/data
+    VOCADB_DATA_DIR: /opt/airflow/data
   volumes:
     - ./airflow_dag.py:/opt/airflow/dags/airflow_dag.py:z
     - ./src:/opt/airflow/src:z

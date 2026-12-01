@@ -1,1 +1,1 @@
-CREATE DATABASE itch_io_games;
+CREATE DATABASE vocadb_albums;

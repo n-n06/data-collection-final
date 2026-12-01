@@ -9,14 +9,7 @@ from src.config import CLEAN_FILE, RAW_FILE
 
 log = logging.getLogger(__name__)
 
-PLATFORMS = {
-    "windows": "Windows",
-    "macos": "macOS",
-    "linux": "Linux",
-    "android": "Android",
-}
-# regex pattern to parse ratings
-RATING_RE = re.compile(r"([\d.]+) average rating from ([\d,]+) total rating")
+MIKU = "初音ミク"
 
 
 def normalize_text(s):
@@ -29,75 +22,71 @@ def normalize_text(s):
     return s or None
 
 
-def parse_price(s):
+def parse_album_id(s):
     """
-    Parse formatted price into float
+    Parse album id from link like /Al/79
+    """
+    m = re.search(r"/Al/(\d+)", s) if isinstance(s, str) else None
+    return int(m.group(1)) if m else None
+
+
+def split_artists(s):
+    """
+    Split "producers feat. vocalists" into 2 parts
     """
     if not isinstance(s, str):
-        return 0.0
-    m = re.search(r"\d+(?:[.,]\d+)?", s)
-    return float(m.group().replace(",", ".")) if m else 0.0
-
-
-def parse_discount(s):
-    m = re.search(r"\d+", s) if isinstance(s, str) else None
-    return int(m.group()) if m else 0
-
-
-def parse_rating(s):
-    m = RATING_RE.search(s) if isinstance(s, str) else None
-    if not m:
         return None, None
-    return float(m.group(1)), int(m.group(2).replace(",", ""))
+    producers, _, vocalists = s.partition(" feat. ")
+    return producers, vocalists or None
 
 
 def clean(input_path=RAW_FILE, output_path=CLEAN_FILE):
     # load data from JSON file
     df = pd.DataFrame(json.loads(Path(input_path).read_text()))
     log.info("loaded %d raw records", len(df))
-    
-    # convert id to number, drop empty titles and duplicates
-    df["game_id"] = pd.to_numeric(df["game_id"], errors="coerce")
-    df = df.dropna(subset=["game_id", "title", "url"])
-    df["game_id"] = df["game_id"].astype("int64")
-    df = df.drop_duplicates(subset="game_id", keep="first")
-    log.info("%d records after removing duplicates and rows without id/title/url", len(df))
 
-    # normalize string columns and impute 
-    for col in ["title", "author", "description", "genre"]:
+    # convert id to number, drop empty names and duplicates
+    df["album_id"] = df["album_id"].map(parse_album_id)
+    df = df.dropna(subset=["album_id", "name", "url"])
+    df["album_id"] = df["album_id"].astype("int64")
+    df = df.drop_duplicates(subset="album_id", keep="first")
+    log.info("%d records after removing duplicates and rows without id/name/url", len(df))
+
+    # normalize string columns and impute
+    for col in ["name", "english_name", "artists", "disc_type", "event"]:
         df[col] = df[col].map(normalize_text)
-    df["source_genre"] = df["source_genre"].str.replace("-", " ").str.title()
-    df["genre"] = df["genre"].fillna(df["source_genre"])
-    df["author"] = df["author"].fillna("Unknown")
-    df["description"] = df["description"].fillna("")
+    df["english_name"] = df["english_name"].fillna(df["name"])
+    df["disc_type"] = df["disc_type"].fillna("Unknown")
+    df["has_event"] = df["event"].notna()
 
-    # parse prices and discounts
-    df["price_usd"] = df["price"].map(parse_price).round(2)
-    df["is_free"] = df["price_usd"] == 0
-    df["discount_pct"] = df["discount"].map(parse_discount)
+    # split artists into producers and vocalists
+    artists = df["artists"].map(split_artists)
+    df["producers"] = artists.str[0].fillna("Unknown")
+    df["vocalists"] = artists.str[1].fillna("Unknown")
+    df["various_vocalists"] = df["vocalists"].str.lower().eq("various")
+    df["features_miku"] = df["vocalists"].str.contains(MIKU, regex=False)
 
-    # parse rating, number of reviews and drop empty values
-    ratings = df["rating_info"].map(parse_rating)
-    df["rating"] = ratings.str[0]
-    df["rating_count"] = ratings.str[1]
+    # parse release date
+    df["release_date"] = pd.to_datetime(df["release_date"], format="mixed", errors="coerce").dt.date
+    df["release_year"] = pd.to_datetime(df["release_date"]).dt.year.astype("Int64")
+    log.info("%d records without release date", df["release_date"].isna().sum())
+
+    # parse rating, number of votes and drop empty values
+    df["rating"] = pd.to_numeric(df["rating"], errors="coerce")
+    df["rating_count"] = pd.to_numeric(df["rating_count"].str.replace(",", ""), errors="coerce")
     missing = df["rating"].isna().sum()
     df = df.dropna(subset=["rating", "rating_count"])
     df["rating_count"] = df["rating_count"].astype("int64")
     log.info("dropped %d records without rating", missing)
-
-    for col, name in PLATFORMS.items():
-        df[col] = df["platforms"].map(lambda ps, n=name: any(n in p for p in ps))
-    df["web"] = df["web"].astype(bool)
-    df["platform_count"] = df[list(PLATFORMS) + ["web"]].sum(axis=1)
 
     # utc timestamp of data scrapping
     df["scraped_at"] = pd.to_datetime(df["scraped_at"], utc=True)
 
     # final selection and write to CSV
     columns = [
-        "game_id", "title", "url", "author", "description", "genre", "source_genre",
-        "price_usd", "is_free", "discount_pct", "rating", "rating_count",
-        "windows", "macos", "linux", "android", "web", "platform_count", "scraped_at",
+        "album_id", "name", "english_name", "url", "producers", "vocalists",
+        "various_vocalists", "features_miku", "disc_type", "release_date", "release_year",
+        "event", "has_event", "rating", "rating_count", "scraped_at",
     ]
     df = df[columns]
     df.to_csv(output_path, index=False)

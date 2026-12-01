@@ -8,62 +8,55 @@ from src.config import DATA_DIR, RAW_FILE
 
 log = logging.getLogger(__name__)
 
-BASE_URL = "https://itch.io/games/top-rated/genre-{}"
-GENRES = [
-    "action", "adventure", "platformer", "puzzle", "rpg",
-    "horror", "simulation", "strategy", "visual-novel", "shooter",
-]
-GAMES_PER_GENRE = 72
-MAX_IDLE_SCROLLS = 4
+BASE_URL = (
+    "https://vocadb.net/Search?searchType=Album&artistParticipationStatus=Everything"
+    "&childTags=false&childVoicebanks=false&discType=Unknown&draftsOnly=false&filter="
+    "&page=1&pageSize=10&sort=RatingTotal&viewMode=Details"
+)
+TARGET_ALBUMS = 300
+ROW = "table.table-striped tbody tr"
+FIRST_LINK = "table.table-striped tbody tr td:nth-child(2) a"
 
 EXTRACT_JS = """
-cells => cells.map(c => {
-    const q = s => c.querySelector(s);
-    const text = s => q(s) ? q(s).textContent.trim() : null;
-    const rating = q('.game_rating');
+rows => rows.map(r => {
+    const cells = r.querySelectorAll('td');
+    const link = cells[1].querySelector('a');
+    const info = [...cells[1].querySelectorAll('small.extraInfo')].map(e => e.textContent.trim());
+    const rating = cells[3].querySelector('span[title]');
+    const count = cells[3].querySelector('br + span');
+    const event = cells[2].querySelector('a');
     return {
-        game_id: c.getAttribute('data-game_id'),
-        title: text('a.title'),
-        url: q('a.title') ? q('a.title').href : null,
-        author: text('.game_author a'),
-        description: q('.game_text') ? q('.game_text').getAttribute('title') : null,
-        genre: text('.game_genre'),
-        price: text('.price_value'),
-        discount: text('.sale_tag'),
-        rating_info: rating ? rating.getAttribute('data-tooltip') : null,
-        rating_count: text('.rating_count'),
-        platforms: [...c.querySelectorAll('.game_platform [title]')].map(e => e.getAttribute('title')),
-        web: !!q('.web_flag'),
+        album_id: link ? link.getAttribute('href') : null,
+        url: link ? link.href : null,
+        name: link ? link.textContent.trim() : null,
+        english_name: link ? link.getAttribute('title') : null,
+        artists: info.length > 1 ? info[0] : null,
+        disc_type: info.length ? info[info.length - 1] : null,
+        release_date: cells[2].querySelector('span') ? cells[2].querySelector('span').textContent.trim() : null,
+        event: event ? event.textContent.trim() : null,
+        rating: rating ? rating.getAttribute('title') : null,
+        rating_count: count ? count.textContent.trim() : null,
     };
 })
 """
 
 
-def scrape_genre(page, genre, limit=GAMES_PER_GENRE):
-    page.goto(BASE_URL.format(genre), wait_until="domcontentloaded", timeout=60000)
-    page.wait_for_selector("div.game_cell", timeout=30000)
-    cells = page.locator("div.game_cell")
+def next_page(page):
+    next_btn = page.locator(".pagination").first.locator("li", has_text="Next")
+    if "disabled" in (next_btn.get_attribute("class") or ""):
+        return False
 
-    idle = 0
-    while cells.count() < limit and idle < MAX_IDLE_SCROLLS:
-        before = cells.count()
-        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-        try:
-            page.wait_for_function(
-                "n => document.querySelectorAll('div.game_cell').length > n", arg=before, timeout=8000
-            )
-            idle = 0
-        except Exception:
-            idle += 1
-        log.info("genre=%s loaded %d cells", genre, cells.count())
-
-    rows = cells.evaluate_all(EXTRACT_JS)[:limit]
-    for row in rows:
-        row["source_genre"] = genre
-    return rows
+    first = page.locator(FIRST_LINK).first.get_attribute("href")
+    next_btn.locator("a").click()
+    page.wait_for_function(
+        "([sel, old]) => { const a = document.querySelector(sel); return a && a.getAttribute('href') !== old; }",
+        arg=[FIRST_LINK, first],
+        timeout=30000,
+    )
+    return True
 
 
-def scrape(genres=GENRES, limit=GAMES_PER_GENRE, output=RAW_FILE):
+def scrape(target=TARGET_ALBUMS, output=RAW_FILE):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     scraped_at = datetime.now(timezone.utc).isoformat()
     records = []
@@ -74,14 +67,27 @@ def scrape(genres=GENRES, limit=GAMES_PER_GENRE, output=RAW_FILE):
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
             "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
         ))
-        for genre in genres:
-            try:
-                rows = scrape_genre(page, genre, limit)
-            except Exception:
-                log.exception("failed to scrape genre %s", genre)
-                continue
-            log.info("genre=%s scraped %d games", genre, len(rows))
+        page.goto(BASE_URL, wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_selector(ROW, timeout=30000)
+
+        page_num = 1
+        while True:
+            rows = page.locator(ROW).evaluate_all(EXTRACT_JS)
             records.extend(rows)
+            log.info("page=%d scraped %d albums, %d in total", page_num, len(rows), len(records))
+            if len(records) >= target:
+                break
+
+            try:
+                if not next_page(page):
+                    log.info("reached the last page")
+                    break
+            except Exception:
+                log.exception("failed to open page %d", page_num + 1)
+                break
+            page_num += 1
+            page.wait_for_timeout(500)
+
         browser.close()
 
     if not records:
