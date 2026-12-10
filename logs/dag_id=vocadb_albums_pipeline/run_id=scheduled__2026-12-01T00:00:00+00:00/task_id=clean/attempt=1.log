@@ -1,0 +1,24 @@
+[2026-12-10T04:26:37.651+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-10T04:26:37.677+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.clean scheduled__2026-12-01T00:00:00+00:00 [queued]>
+[2026-12-10T04:26:37.694+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.clean scheduled__2026-12-01T00:00:00+00:00 [queued]>
+[2026-12-10T04:26:37.695+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-10T04:26:37.716+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): clean> on 2026-12-01 00:00:00+00:00
+[2026-12-10T04:26:37.728+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'vocadb_albums_pipeline', 'clean', 'scheduled__2026-12-01T00:00:00+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmp_epyknan']
+[2026-12-10T04:26:37.730+0000] {standard_task_runner.py:105} INFO - Job 13: Subtask clean
+[2026-12-10T04:26:37.732+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=265) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-10T04:26:37.733+0000] {standard_task_runner.py:72} INFO - Started process 267 to run task
+[2026-12-10T04:26:37.790+0000] {task_command.py:467} INFO - Running <TaskInstance: vocadb_albums_pipeline.clean scheduled__2026-12-01T00:00:00+00:00 [running]> on host 13774b1b56fb
+[2026-12-10T04:26:37.878+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='vocadb_albums_pipeline' AIRFLOW_CTX_TASK_ID='clean' AIRFLOW_CTX_EXECUTION_DATE='2026-12-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-01T00:00:00+00:00'
+[2026-12-10T04:26:37.880+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-10T04:26:37.914+0000] {cleaner.py:46} INFO - loaded 300 raw records
+[2026-12-10T04:26:37.925+0000] {cleaner.py:53} INFO - 300 records after removing duplicates and rows without id/name/url
+[2026-12-10T04:26:37.981+0000] {cleaner.py:72} INFO - 0 records without release date
+[2026-12-10T04:26:37.987+0000] {cleaner.py:80} INFO - dropped 0 records without rating
+[2026-12-10T04:26:38.007+0000] {cleaner.py:93} INFO - saved 300 clean records to /opt/airflow/data/clean_albums.csv
+[2026-12-10T04:26:38.008+0000] {airflow_dag.py:22} INFO - cleaning finished: /opt/airflow/data/clean_albums.csv
+[2026-12-10T04:26:38.008+0000] {python.py:240} INFO - Done. Returned value was: /opt/airflow/data/clean_albums.csv
+[2026-12-10T04:26:38.033+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-10T04:26:38.034+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=vocadb_albums_pipeline, task_id=clean, run_id=scheduled__2026-12-01T00:00:00+00:00, execution_date=20261201T000000, start_date=20261210T042637, end_date=20261210T042638
+[2026-12-10T04:26:38.109+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-10T04:26:38.150+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-10T04:26:38.152+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

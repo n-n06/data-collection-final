@@ -1,0 +1,50 @@
+[2026-12-10T04:27:19.506+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-10T04:27:19.538+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-12-03T00:00:00+00:00 [queued]>
+[2026-12-10T04:27:19.547+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-12-03T00:00:00+00:00 [queued]>
+[2026-12-10T04:27:19.547+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-10T04:27:19.561+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): scrape> on 2026-12-03 00:00:00+00:00
+[2026-12-10T04:27:19.571+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'vocadb_albums_pipeline', 'scrape', 'scheduled__2026-12-03T00:00:00+00:00', '--job-id', '18', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmp18pkloe8']
+[2026-12-10T04:27:19.574+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=369) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-10T04:27:19.574+0000] {standard_task_runner.py:105} INFO - Job 18: Subtask scrape
+[2026-12-10T04:27:19.574+0000] {standard_task_runner.py:72} INFO - Started process 371 to run task
+[2026-12-10T04:27:19.634+0000] {task_command.py:467} INFO - Running <TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-12-03T00:00:00+00:00 [running]> on host 13774b1b56fb
+[2026-12-10T04:27:19.752+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='vocadb_albums_pipeline' AIRFLOW_CTX_TASK_ID='scrape' AIRFLOW_CTX_EXECUTION_DATE='2026-12-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-12-03T00:00:00+00:00'
+[2026-12-10T04:27:19.753+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-10T04:27:22.839+0000] {scraper.py:77} INFO - page=1 scraped 10 albums, 10 in total
+[2026-12-10T04:27:23.705+0000] {scraper.py:77} INFO - page=2 scraped 10 albums, 20 in total
+[2026-12-10T04:27:24.590+0000] {scraper.py:77} INFO - page=3 scraped 10 albums, 30 in total
+[2026-12-10T04:27:25.498+0000] {scraper.py:77} INFO - page=4 scraped 10 albums, 40 in total
+[2026-12-10T04:27:26.318+0000] {scraper.py:77} INFO - page=5 scraped 10 albums, 50 in total
+[2026-12-10T04:27:27.132+0000] {scraper.py:77} INFO - page=6 scraped 10 albums, 60 in total
+[2026-12-10T04:27:28.011+0000] {scraper.py:77} INFO - page=7 scraped 10 albums, 70 in total
+[2026-12-10T04:27:28.862+0000] {scraper.py:77} INFO - page=8 scraped 10 albums, 80 in total
+[2026-12-10T04:27:29.792+0000] {scraper.py:77} INFO - page=9 scraped 10 albums, 90 in total
+[2026-12-10T04:27:30.785+0000] {scraper.py:77} INFO - page=10 scraped 10 albums, 100 in total
+[2026-12-10T04:27:31.665+0000] {scraper.py:77} INFO - page=11 scraped 10 albums, 110 in total
+[2026-12-10T04:27:32.545+0000] {scraper.py:77} INFO - page=12 scraped 10 albums, 120 in total
+[2026-12-10T04:27:33.444+0000] {scraper.py:77} INFO - page=13 scraped 10 albums, 130 in total
+[2026-12-10T04:27:34.286+0000] {scraper.py:77} INFO - page=14 scraped 10 albums, 140 in total
+[2026-12-10T04:27:35.125+0000] {scraper.py:77} INFO - page=15 scraped 10 albums, 150 in total
+[2026-12-10T04:27:35.927+0000] {scraper.py:77} INFO - page=16 scraped 10 albums, 160 in total
+[2026-12-10T04:27:36.716+0000] {scraper.py:77} INFO - page=17 scraped 10 albums, 170 in total
+[2026-12-10T04:27:37.580+0000] {scraper.py:77} INFO - page=18 scraped 10 albums, 180 in total
+[2026-12-10T04:27:38.412+0000] {scraper.py:77} INFO - page=19 scraped 10 albums, 190 in total
+[2026-12-10T04:27:39.289+0000] {scraper.py:77} INFO - page=20 scraped 10 albums, 200 in total
+[2026-12-10T04:27:40.095+0000] {scraper.py:77} INFO - page=21 scraped 10 albums, 210 in total
+[2026-12-10T04:27:40.988+0000] {scraper.py:77} INFO - page=22 scraped 10 albums, 220 in total
+[2026-12-10T04:27:41.879+0000] {scraper.py:77} INFO - page=23 scraped 10 albums, 230 in total
+[2026-12-10T04:27:42.708+0000] {scraper.py:77} INFO - page=24 scraped 10 albums, 240 in total
+[2026-12-10T04:27:43.524+0000] {scraper.py:77} INFO - page=25 scraped 10 albums, 250 in total
+[2026-12-10T04:27:44.321+0000] {scraper.py:77} INFO - page=26 scraped 10 albums, 260 in total
+[2026-12-10T04:27:45.132+0000] {scraper.py:77} INFO - page=27 scraped 10 albums, 270 in total
+[2026-12-10T04:27:45.957+0000] {scraper.py:77} INFO - page=28 scraped 10 albums, 280 in total
+[2026-12-10T04:27:46.802+0000] {scraper.py:77} INFO - page=29 scraped 10 albums, 290 in total
+[2026-12-10T04:27:47.610+0000] {scraper.py:77} INFO - page=30 scraped 10 albums, 300 in total
+[2026-12-10T04:27:47.697+0000] {scraper.py:99} INFO - saved 300 raw records to /opt/airflow/data/raw_albums.json
+[2026-12-10T04:27:47.697+0000] {airflow_dag.py:16} INFO - scraping finished: /opt/airflow/data/raw_albums.json
+[2026-12-10T04:27:47.697+0000] {python.py:240} INFO - Done. Returned value was: /opt/airflow/data/raw_albums.json
+[2026-12-10T04:27:47.744+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-10T04:27:47.745+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=vocadb_albums_pipeline, task_id=scrape, run_id=scheduled__2026-12-03T00:00:00+00:00, execution_date=20261203T000000, start_date=20261210T042719, end_date=20261210T042747
+[2026-12-10T04:27:47.823+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-10T04:27:47.879+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-10T04:27:47.881+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

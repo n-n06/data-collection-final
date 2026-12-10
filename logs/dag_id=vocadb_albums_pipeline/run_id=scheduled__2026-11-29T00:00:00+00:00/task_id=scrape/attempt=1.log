@@ -1,0 +1,168 @@
+[2026-12-01T17:23:34.630+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-01T17:23:34.660+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-11-29T00:00:00+00:00 [queued]>
+[2026-12-01T17:23:34.675+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-11-29T00:00:00+00:00 [queued]>
+[2026-12-01T17:23:34.676+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-01T17:23:34.697+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): scrape> on 2026-11-29 00:00:00+00:00
+[2026-12-01T17:23:34.713+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'vocadb_albums_pipeline', 'scrape', 'scheduled__2026-11-29T00:00:00+00:00', '--job-id', '7', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmprtjzrtzr']
+[2026-12-01T17:23:34.717+0000] {standard_task_runner.py:105} INFO - Job 7: Subtask scrape
+[2026-12-01T17:23:34.720+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=171) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-01T17:23:34.721+0000] {standard_task_runner.py:72} INFO - Started process 173 to run task
+[2026-12-01T17:23:34.775+0000] {task_command.py:467} INFO - Running <TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-11-29T00:00:00+00:00 [running]> on host 8e13730a4e73
+[2026-12-01T17:23:34.894+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='vocadb_albums_pipeline' AIRFLOW_CTX_TASK_ID='scrape' AIRFLOW_CTX_EXECUTION_DATE='2026-11-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-29T00:00:00+00:00'
+[2026-12-01T17:23:34.895+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-01T17:23:38.147+0000] {scraper.py:77} INFO - page=1 scraped 10 albums, 10 in total
+[2026-12-01T17:23:38.913+0000] {scraper.py:77} INFO - page=2 scraped 10 albums, 20 in total
+[2026-12-01T17:23:39.641+0000] {scraper.py:77} INFO - page=3 scraped 10 albums, 30 in total
+[2026-12-01T17:23:40.388+0000] {scraper.py:77} INFO - page=4 scraped 10 albums, 40 in total
+[2026-12-01T17:23:41.180+0000] {scraper.py:77} INFO - page=5 scraped 10 albums, 50 in total
+[2026-12-01T17:23:41.907+0000] {scraper.py:77} INFO - page=6 scraped 10 albums, 60 in total
+[2026-12-01T17:23:42.666+0000] {scraper.py:77} INFO - page=7 scraped 10 albums, 70 in total
+[2026-12-01T17:23:43.440+0000] {scraper.py:77} INFO - page=8 scraped 10 albums, 80 in total
+[2026-12-01T17:23:44.183+0000] {scraper.py:77} INFO - page=9 scraped 10 albums, 90 in total
+[2026-12-01T17:23:44.895+0000] {scraper.py:77} INFO - page=10 scraped 10 albums, 100 in total
+[2026-12-01T17:23:45.616+0000] {scraper.py:77} INFO - page=11 scraped 10 albums, 110 in total
+[2026-12-01T17:23:46.350+0000] {scraper.py:77} INFO - page=12 scraped 10 albums, 120 in total
+[2026-12-01T17:23:47.059+0000] {scraper.py:77} INFO - page=13 scraped 10 albums, 130 in total
+[2026-12-01T17:23:47.811+0000] {scraper.py:77} INFO - page=14 scraped 10 albums, 140 in total
+[2026-12-01T17:23:48.813+0000] {scraper.py:77} INFO - page=15 scraped 10 albums, 150 in total
+[2026-12-01T17:23:49.541+0000] {scraper.py:77} INFO - page=16 scraped 10 albums, 160 in total
+[2026-12-01T17:23:50.319+0000] {scraper.py:77} INFO - page=17 scraped 10 albums, 170 in total
+[2026-12-01T17:23:51.032+0000] {scraper.py:77} INFO - page=18 scraped 10 albums, 180 in total
+[2026-12-01T17:23:51.757+0000] {scraper.py:77} INFO - page=19 scraped 10 albums, 190 in total
+[2026-12-01T17:23:52.494+0000] {scraper.py:77} INFO - page=20 scraped 10 albums, 200 in total
+[2026-12-01T17:23:53.216+0000] {scraper.py:77} INFO - page=21 scraped 10 albums, 210 in total
+[2026-12-01T17:23:53.937+0000] {scraper.py:77} INFO - page=22 scraped 10 albums, 220 in total
+[2026-12-01T17:23:54.710+0000] {scraper.py:77} INFO - page=23 scraped 10 albums, 230 in total
+[2026-12-01T17:23:55.443+0000] {scraper.py:77} INFO - page=24 scraped 10 albums, 240 in total
+[2026-12-01T17:23:56.180+0000] {scraper.py:77} INFO - page=25 scraped 10 albums, 250 in total
+[2026-12-01T17:23:56.906+0000] {scraper.py:77} INFO - page=26 scraped 10 albums, 260 in total
+[2026-12-01T17:23:57.629+0000] {scraper.py:77} INFO - page=27 scraped 10 albums, 270 in total
+[2026-12-01T17:23:59.176+0000] {scraper.py:77} INFO - page=28 scraped 10 albums, 280 in total
+[2026-12-01T17:23:59.704+0000] {local_task_job_runner.py:127} ERROR - Received SIGTERM. Terminating subprocesses
+[2026-12-01T17:23:59.715+0000] {process_utils.py:132} INFO - Sending 15 to group 173. PIDs of all processes in the group: [175, 186, 188, 189, 217, 230, 203, 173]
+[2026-12-01T17:23:59.716+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 173
+[2026-12-01T17:23:59.717+0000] {taskinstance.py:3094} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-12-01T17:23:59.721+0000] {taskinstance.py:3095} ERROR - Stacktrace: 
+  File "/home/airflow/.local/lib/python3.12/site-packages/playwright/sync_api/_context_manager.py", line 56, in greenlet_main
+    self._loop.run_until_complete(self._connection.run_as_sync())
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1961, in _run_once
+    event_list = self._selector.select(timeout)
+  File "/usr/local/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3095, in signal_handler
+    self.log.error("Stacktrace: \n%s", "".join(traceback.format_stack()))
+
+[2026-12-01T17:23:59.774+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=203, status='terminated', started='17:23:35') (203) terminated with exit code None
+[2026-12-01T17:23:59.775+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=217, status='terminated', started='17:23:35') (217) terminated with exit code None
+[2026-12-01T17:23:59.776+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=188, status='terminated', started='17:23:35') (188) terminated with exit code None
+[2026-12-01T17:23:59.780+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=189, status='terminated', started='17:23:35') (189) terminated with exit code None
+[2026-12-01T17:23:59.915+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=186, status='terminated', started='17:23:35') (186) terminated with exit code None
+[2026-12-01T17:24:00.071+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=230, status='terminated', started='17:23:36') (230) terminated with exit code None
+[2026-12-01T17:24:00.072+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=175, status='terminated', started='17:23:34') (175) terminated with exit code None
+[2026-12-01T17:24:00.096+0000] {taskinstance.py:3313} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 763, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 734, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 238, in execute
+    return_value = self.execute_callable()
+                   ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/python.py", line 256, in execute_callable
+    return runner.run(*self.op_args, **self.op_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/airflow/dags/airflow_dag.py", line 15, in scrape_task
+    path = scrape()
+           ^^^^^^^^
+  File "/opt/airflow/src/scraper.py", line 89, in scrape
+    page.wait_for_timeout(500)
+  File "/home/airflow/.local/lib/python3.12/site-packages/playwright/sync_api/_generated.py", line 11478, in wait_for_timeout
+    self._sync(self._impl_obj.wait_for_timeout(timeout=timeout))
+  File "/home/airflow/.local/lib/python3.12/site-packages/playwright/_impl/_sync_base.py", line 113, in _sync
+    self._dispatcher_fiber.switch()
+  File "/home/airflow/.local/lib/python3.12/site-packages/playwright/sync_api/_context_manager.py", line 56, in greenlet_main
+    self._loop.run_until_complete(self._connection.run_as_sync())
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1961, in _run_once
+    event_list = self._selector.select(timeout)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3097, in signal_handler
+    raise AirflowTaskTerminated("Task received SIGTERM signal")
+airflow.exceptions.AirflowTaskTerminated: Task received SIGTERM signal
+[2026-12-01T17:24:00.133+0000] {taskinstance.py:1226} INFO - Marking task as UP_FOR_RETRY. dag_id=vocadb_albums_pipeline, task_id=scrape, run_id=scheduled__2026-11-29T00:00:00+00:00, execution_date=20261129T000000, start_date=20261201T172334, end_date=20261201T172400
+[2026-12-01T17:24:00.368+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-01T17:24:00.410+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=173, status='terminated', exitcode=2, started='17:23:34') (173) terminated with exit code 2
+[2026-12-01T17:24:00.412+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 143
+[2026-12-01T17:24:00.499+0000] {taskinstance.py:3901} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-01T17:24:00.551+0000] {local_task_job_runner.py:245} INFO - ::endgroup::
+[2026-12-01T17:25:21.800+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-01T17:25:21.832+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-11-29T00:00:00+00:00 [queued]>
+[2026-12-01T17:25:21.844+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-11-29T00:00:00+00:00 [queued]>
+[2026-12-01T17:25:21.844+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-01T17:25:21.859+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): scrape> on 2026-11-29 00:00:00+00:00
+[2026-12-01T17:25:21.869+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'vocadb_albums_pipeline', 'scrape', 'scheduled__2026-11-29T00:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmp0eyanj0e']
+[2026-12-01T17:25:21.871+0000] {standard_task_runner.py:105} INFO - Job 2: Subtask scrape
+[2026-12-01T17:25:21.873+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=169) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-01T17:25:21.874+0000] {standard_task_runner.py:72} INFO - Started process 171 to run task
+[2026-12-01T17:25:21.950+0000] {task_command.py:467} INFO - Running <TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-11-29T00:00:00+00:00 [running]> on host 322cd39e9e92
+[2026-12-01T17:25:22.091+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='vocadb_albums_pipeline' AIRFLOW_CTX_TASK_ID='scrape' AIRFLOW_CTX_EXECUTION_DATE='2026-11-29T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-29T00:00:00+00:00'
+[2026-12-01T17:25:22.094+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-01T17:25:25.668+0000] {scraper.py:77} INFO - page=1 scraped 10 albums, 10 in total
+[2026-12-01T17:25:26.490+0000] {scraper.py:77} INFO - page=2 scraped 10 albums, 20 in total
+[2026-12-01T17:25:27.353+0000] {scraper.py:77} INFO - page=3 scraped 10 albums, 30 in total
+[2026-12-01T17:25:28.153+0000] {scraper.py:77} INFO - page=4 scraped 10 albums, 40 in total
+[2026-12-01T17:25:28.971+0000] {scraper.py:77} INFO - page=5 scraped 10 albums, 50 in total
+[2026-12-01T17:25:29.701+0000] {scraper.py:77} INFO - page=6 scraped 10 albums, 60 in total
+[2026-12-01T17:25:30.468+0000] {scraper.py:77} INFO - page=7 scraped 10 albums, 70 in total
+[2026-12-01T17:25:31.203+0000] {scraper.py:77} INFO - page=8 scraped 10 albums, 80 in total
+[2026-12-01T17:25:31.959+0000] {scraper.py:77} INFO - page=9 scraped 10 albums, 90 in total
+[2026-12-01T17:25:32.679+0000] {scraper.py:77} INFO - page=10 scraped 10 albums, 100 in total
+[2026-12-01T17:25:33.414+0000] {scraper.py:77} INFO - page=11 scraped 10 albums, 110 in total
+[2026-12-01T17:25:34.155+0000] {scraper.py:77} INFO - page=12 scraped 10 albums, 120 in total
+[2026-12-01T17:25:34.873+0000] {scraper.py:77} INFO - page=13 scraped 10 albums, 130 in total
+[2026-12-01T17:25:35.590+0000] {scraper.py:77} INFO - page=14 scraped 10 albums, 140 in total
+[2026-12-01T17:25:36.348+0000] {scraper.py:77} INFO - page=15 scraped 10 albums, 150 in total
+[2026-12-01T17:25:37.143+0000] {scraper.py:77} INFO - page=16 scraped 10 albums, 160 in total
+[2026-12-01T17:25:37.901+0000] {scraper.py:77} INFO - page=17 scraped 10 albums, 170 in total
+[2026-12-01T17:25:38.665+0000] {scraper.py:77} INFO - page=18 scraped 10 albums, 180 in total
+[2026-12-01T17:25:39.382+0000] {scraper.py:77} INFO - page=19 scraped 10 albums, 190 in total
+[2026-12-01T17:25:40.128+0000] {scraper.py:77} INFO - page=20 scraped 10 albums, 200 in total
+[2026-12-01T17:25:40.851+0000] {scraper.py:77} INFO - page=21 scraped 10 albums, 210 in total
+[2026-12-01T17:25:41.619+0000] {scraper.py:77} INFO - page=22 scraped 10 albums, 220 in total
+[2026-12-01T17:25:42.386+0000] {scraper.py:77} INFO - page=23 scraped 10 albums, 230 in total
+[2026-12-01T17:25:43.141+0000] {scraper.py:77} INFO - page=24 scraped 10 albums, 240 in total
+[2026-12-01T17:25:43.895+0000] {scraper.py:77} INFO - page=25 scraped 10 albums, 250 in total
+[2026-12-01T17:25:44.690+0000] {scraper.py:77} INFO - page=26 scraped 10 albums, 260 in total
+[2026-12-01T17:25:45.563+0000] {scraper.py:77} INFO - page=27 scraped 10 albums, 270 in total
+[2026-12-01T17:25:46.291+0000] {scraper.py:77} INFO - page=28 scraped 10 albums, 280 in total
+[2026-12-01T17:25:47.008+0000] {scraper.py:77} INFO - page=29 scraped 10 albums, 290 in total
+[2026-12-01T17:25:47.754+0000] {scraper.py:77} INFO - page=30 scraped 10 albums, 300 in total
+[2026-12-01T17:25:47.887+0000] {scraper.py:99} INFO - saved 300 raw records to /opt/airflow/data/raw_albums.json
+[2026-12-01T17:25:47.888+0000] {airflow_dag.py:16} INFO - scraping finished: /opt/airflow/data/raw_albums.json
+[2026-12-01T17:25:47.888+0000] {python.py:240} INFO - Done. Returned value was: /opt/airflow/data/raw_albums.json
+[2026-12-01T17:25:47.945+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-12-01T17:25:47.945+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=vocadb_albums_pipeline, task_id=scrape, run_id=scheduled__2026-11-29T00:00:00+00:00, execution_date=20261129T000000, start_date=20261201T172521, end_date=20261201T172547
+[2026-12-01T17:25:48.012+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-01T17:25:48.047+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-01T17:25:48.048+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

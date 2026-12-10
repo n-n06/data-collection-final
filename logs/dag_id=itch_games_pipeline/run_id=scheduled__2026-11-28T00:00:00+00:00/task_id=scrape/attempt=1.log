@@ -1,0 +1,40 @@
+[2026-11-29T18:26:34.738+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-11-29T18:26:34.776+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: itch_games_pipeline.scrape scheduled__2026-11-28T00:00:00+00:00 [queued]>
+[2026-11-29T18:26:34.792+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: itch_games_pipeline.scrape scheduled__2026-11-28T00:00:00+00:00 [queued]>
+[2026-11-29T18:26:34.793+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-11-29T18:26:34.818+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): scrape> on 2026-11-28 00:00:00+00:00
+[2026-11-29T18:26:34.833+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'itch_games_pipeline', 'scrape', 'scheduled__2026-11-28T00:00:00+00:00', '--job-id', '2', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmpmop36cl5']
+[2026-11-29T18:26:34.836+0000] {standard_task_runner.py:105} INFO - Job 2: Subtask scrape
+[2026-11-29T18:26:34.839+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=177) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-11-29T18:26:34.840+0000] {standard_task_runner.py:72} INFO - Started process 185 to run task
+[2026-11-29T18:26:34.921+0000] {task_command.py:467} INFO - Running <TaskInstance: itch_games_pipeline.scrape scheduled__2026-11-28T00:00:00+00:00 [running]> on host 9300c7b3783a
+[2026-11-29T18:26:35.080+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='itch_games_pipeline' AIRFLOW_CTX_TASK_ID='scrape' AIRFLOW_CTX_EXECUTION_DATE='2026-11-28T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-28T00:00:00+00:00'
+[2026-11-29T18:26:35.081+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-11-29T18:26:38.939+0000] {scraper.py:58} INFO - genre=action loaded 72 cells
+[2026-11-29T18:26:39.111+0000] {scraper.py:83} INFO - genre=action scraped 72 games
+[2026-11-29T18:26:41.012+0000] {scraper.py:58} INFO - genre=adventure loaded 72 cells
+[2026-11-29T18:26:41.168+0000] {scraper.py:83} INFO - genre=adventure scraped 72 games
+[2026-11-29T18:26:42.180+0000] {scraper.py:58} INFO - genre=platformer loaded 72 cells
+[2026-11-29T18:26:42.265+0000] {scraper.py:83} INFO - genre=platformer scraped 72 games
+[2026-11-29T18:26:43.257+0000] {scraper.py:58} INFO - genre=puzzle loaded 72 cells
+[2026-11-29T18:26:43.360+0000] {scraper.py:83} INFO - genre=puzzle scraped 72 games
+[2026-11-29T18:26:44.295+0000] {scraper.py:58} INFO - genre=rpg loaded 72 cells
+[2026-11-29T18:26:44.378+0000] {scraper.py:83} INFO - genre=rpg scraped 72 games
+[2026-11-29T18:26:45.621+0000] {scraper.py:58} INFO - genre=horror loaded 72 cells
+[2026-11-29T18:26:45.713+0000] {scraper.py:83} INFO - genre=horror scraped 72 games
+[2026-11-29T18:26:46.721+0000] {scraper.py:58} INFO - genre=simulation loaded 72 cells
+[2026-11-29T18:26:46.834+0000] {scraper.py:83} INFO - genre=simulation scraped 72 games
+[2026-11-29T18:26:47.829+0000] {scraper.py:58} INFO - genre=strategy loaded 72 cells
+[2026-11-29T18:26:47.959+0000] {scraper.py:83} INFO - genre=strategy scraped 72 games
+[2026-11-29T18:26:48.986+0000] {scraper.py:58} INFO - genre=visual-novel loaded 72 cells
+[2026-11-29T18:26:49.085+0000] {scraper.py:83} INFO - genre=visual-novel scraped 72 games
+[2026-11-29T18:26:50.220+0000] {scraper.py:58} INFO - genre=shooter loaded 72 cells
+[2026-11-29T18:26:50.324+0000] {scraper.py:83} INFO - genre=shooter scraped 72 games
+[2026-11-29T18:26:50.486+0000] {scraper.py:93} INFO - saved 720 raw records to /opt/airflow/data/raw_games.json
+[2026-11-29T18:26:50.486+0000] {airflow_dag.py:16} INFO - scraping finished: /opt/airflow/data/raw_games.json
+[2026-11-29T18:26:50.487+0000] {python.py:240} INFO - Done. Returned value was: /opt/airflow/data/raw_games.json
+[2026-11-29T18:26:50.533+0000] {taskinstance.py:341} INFO - ::group::Post task execution logs
+[2026-11-29T18:26:50.534+0000] {taskinstance.py:353} INFO - Marking task as SUCCESS. dag_id=itch_games_pipeline, task_id=scrape, run_id=scheduled__2026-11-28T00:00:00+00:00, execution_date=20261128T000000, start_date=20261129T182634, end_date=20261129T182650
+[2026-11-29T18:26:50.623+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-11-29T18:26:50.682+0000] {taskinstance.py:3901} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-11-29T18:26:50.684+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

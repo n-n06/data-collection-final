@@ -1,0 +1,52 @@
+[2026-12-01T17:29:29.392+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-01T17:29:29.413+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-11-30T00:00:00+00:00 [queued]>
+[2026-12-01T17:29:29.425+0000] {taskinstance.py:2614} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-11-30T00:00:00+00:00 [queued]>
+[2026-12-01T17:29:29.426+0000] {taskinstance.py:2867} INFO - Starting attempt 1 of 3
+[2026-12-01T17:29:29.445+0000] {taskinstance.py:2890} INFO - Executing <Task(PythonOperator): scrape> on 2026-11-30 00:00:00+00:00
+[2026-12-01T17:29:29.460+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'vocadb_albums_pipeline', 'scrape', 'scheduled__2026-11-30T00:00:00+00:00', '--job-id', '5', '--raw', '--subdir', 'DAGS_FOLDER/airflow_dag.py', '--cfg-path', '/tmp/tmp9ah8g8j_']
+[2026-12-01T17:29:29.462+0000] {standard_task_runner.py:105} INFO - Job 5: Subtask scrape
+[2026-12-01T17:29:29.464+0000] {logging_mixin.py:190} WARNING - /home/airflow/.local/lib/python3.12/site-packages/airflow/task/task_runner/standard_task_runner.py:70 DeprecationWarning: This process (pid=322) is multi-threaded, use of fork() may lead to deadlocks in the child.
+[2026-12-01T17:29:29.464+0000] {standard_task_runner.py:72} INFO - Started process 324 to run task
+[2026-12-01T17:29:29.535+0000] {task_command.py:467} INFO - Running <TaskInstance: vocadb_albums_pipeline.scrape scheduled__2026-11-30T00:00:00+00:00 [running]> on host 322cd39e9e92
+[2026-12-01T17:29:29.642+0000] {taskinstance.py:3134} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='vocadb_albums_pipeline' AIRFLOW_CTX_TASK_ID='scrape' AIRFLOW_CTX_EXECUTION_DATE='2026-11-30T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-11-30T00:00:00+00:00'
+[2026-12-01T17:29:29.644+0000] {taskinstance.py:732} INFO - ::endgroup::
+[2026-12-01T17:29:31.946+0000] {scraper.py:77} INFO - page=1 scraped 10 albums, 10 in total
+[2026-12-01T17:29:32.791+0000] {scraper.py:77} INFO - page=2 scraped 10 albums, 20 in total
+[2026-12-01T17:29:33.567+0000] {scraper.py:77} INFO - page=3 scraped 10 albums, 30 in total
+[2026-12-01T17:29:34.349+0000] {scraper.py:77} INFO - page=4 scraped 10 albums, 40 in total
+[2026-12-01T17:29:35.117+0000] {scraper.py:77} INFO - page=5 scraped 10 albums, 50 in total
+[2026-12-01T17:29:35.884+0000] {scraper.py:77} INFO - page=6 scraped 10 albums, 60 in total
+[2026-12-01T17:29:36.683+0000] {scraper.py:77} INFO - page=7 scraped 10 albums, 70 in total
+[2026-12-01T17:29:37.506+0000] {scraper.py:77} INFO - page=8 scraped 10 albums, 80 in total
+[2026-12-01T17:29:38.274+0000] {scraper.py:77} INFO - page=9 scraped 10 albums, 90 in total
+[2026-12-01T17:29:39.046+0000] {scraper.py:77} INFO - page=10 scraped 10 albums, 100 in total
+[2026-12-01T17:29:39.811+0000] {scraper.py:77} INFO - page=11 scraped 10 albums, 110 in total
+[2026-12-01T17:29:40.929+0000] {scraper.py:77} INFO - page=12 scraped 10 albums, 120 in total
+[2026-12-01T17:29:42.104+0000] {scraper.py:77} INFO - page=13 scraped 10 albums, 130 in total
+[2026-12-01T17:29:43.148+0000] {scraper.py:77} INFO - page=14 scraped 10 albums, 140 in total
+[2026-12-01T17:29:44.506+0000] {scraper.py:77} INFO - page=15 scraped 10 albums, 150 in total
+[2026-12-01T17:29:44.545+0000] {local_task_job_runner.py:127} ERROR - Received SIGTERM. Terminating subprocesses
+[2026-12-01T17:29:44.549+0000] {process_utils.py:132} INFO - Sending 15 to group 324. PIDs of all processes in the group: [326, 337, 339, 340, 356, 384, 355, 324]
+[2026-12-01T17:29:44.549+0000] {process_utils.py:87} INFO - Sending the signal 15 to group 324
+[2026-12-01T17:29:44.552+0000] {taskinstance.py:3094} ERROR - Received SIGTERM. Terminating subprocesses.
+[2026-12-01T17:29:44.557+0000] {taskinstance.py:3095} ERROR - Stacktrace: 
+  File "/home/airflow/.local/lib/python3.12/site-packages/playwright/sync_api/_context_manager.py", line 56, in greenlet_main
+    self._loop.run_until_complete(self._connection.run_as_sync())
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 678, in run_until_complete
+    self.run_forever()
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 645, in run_forever
+    self._run_once()
+  File "/usr/local/lib/python3.12/asyncio/base_events.py", line 1961, in _run_once
+    event_list = self._selector.select(timeout)
+  File "/usr/local/lib/python3.12/selectors.py", line 468, in select
+    fd_event_list = self._selector.poll(timeout, max_ev)
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3095, in signal_handler
+    self.log.error("Stacktrace: \n%s", "".join(traceback.format_stack()))
+
+[2026-12-01T17:29:44.649+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=339, status='terminated', started='17:29:30') (339) terminated with exit code None
+[2026-12-01T17:29:44.650+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=356, status='terminated', started='17:29:30') (356) terminated with exit code None
+[2026-12-01T17:29:44.790+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=355, status='terminated', started='17:29:30') (355) terminated with exit code None
+[2026-12-01T17:29:44.791+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=340, status='terminated', started='17:29:30') (340) terminated with exit code None
+[2026-12-01T17:29:44.797+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=384, status='terminated', started='17:29:30') (384) terminated with exit code None
+[2026-12-01T17:29:44.800+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=326, status='terminated', started='17:29:29') (326) terminated with exit code None
+[2026-12-01T17:29:44.804+0000] {process_utils.py:80} INFO - Process psutil.Process(pid=337, status='terminated', started='17:29:30') (337) terminated with exit code None
