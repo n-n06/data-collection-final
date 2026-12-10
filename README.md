@@ -18,7 +18,7 @@ analysis/analysis.ipynb  analysis of the cleaned dataset
 ```
 
 ## Running the pipeline
-Requirements: Docker with Docker Compose.
+Requirements: Docker with Docker Compose, and DVC to get or version the dataset.
 
 1. Create `.env` from the template and replace every `change_me`:
    ```bash
@@ -34,7 +34,7 @@ Requirements: Docker with Docker Compose.
    ```
    The first build takes a few minutes (Chromium is installed into the Airflow image).
 
-3. Open http://localhost:8080 (login `admin` / `admin`). The DAG `vocadb_albums_pipeline` is unpaused on startup and immediately runs once. To start another run:
+3. Open http://localhost:8080 (login from `_AIRFLOW_WWW_USER_USERNAME` / `_AIRFLOW_WWW_USER_PASSWORD` in `.env`, `admin` / `admin` by default). The DAG `vocadb_albums_pipeline` is unpaused on startup and immediately runs once. To start another run:
    ```bash
    docker compose exec airflow-scheduler airflow dags trigger vocadb_albums_pipeline
    ```
@@ -60,6 +60,18 @@ docker compose exec airflow-scheduler python -m src.loader
 - `data/clean_albums.csv` — 300 unique albums after cleaning
 - table `albums` in the `vocadb_albums` database with the same rows
 - task logs in `logs/dag_id=vocadb_albums_pipeline/`
+
+## Data versioning (DVC)
+`data/clean_albums.csv` is versioned with [DVC](https://dvc.org) instead of git: git only stores the small pointer file `data/clean_albums.csv.dvc`, and the CSV itself lives in the DVC cache locally.
+
+Save a new version after a pipeline run:
+```bash
+dvc add data/clean_albums.csv
+git add data/clean_albums.csv.dvc
+git commit -m "update dataset"
+dvc push
+```
+Older versions can be restored with `git checkout <commit> data/clean_albums.csv.dvc && dvc checkout`.
 
 ## Analysis
 The notebook reads `clean_albums.csv` from its working directory. In Google Colab, upload `data/clean_albums.csv` via the Files panel and run all cells. Locally:

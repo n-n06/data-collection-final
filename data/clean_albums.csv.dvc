@@ -1,0 +1,5 @@
+outs:
+- md5: edd28cb35d65d051dcdd3c4190ac23e6
+  size: 66242
+  hash: md5
+  path: clean_albums.csv
