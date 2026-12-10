@@ -34,6 +34,14 @@ Requirements: Docker with Docker Compose (DVC is optional, see below).
    ```
    The first build takes a few minutes (Chromium is installed into the Airflow image).
 
+#### Troubleshooting
+   If `airflow-init` fails with `PermissionError`, the `logs/` or `data/` folder is owned by root (Docker creates missing mount folders as root) or `AIRFLOW_UID` does not match `id -u`. Fix the ownership and start again:
+   ```bash
+   docker compose down
+   sudo chown -R $(id -u):$(id -g) logs data
+   docker compose up -d
+   ```
+
 3. Open http://localhost:8080 (login from `_AIRFLOW_WWW_USER_USERNAME` / `_AIRFLOW_WWW_USER_PASSWORD` in `.env`, `admin` / `admin` by default). The DAG `vocadb_albums_pipeline` is unpaused on startup and immediately runs once. To start another run:
    ```bash
    docker compose exec airflow-scheduler airflow dags trigger vocadb_albums_pipeline
