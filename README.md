@@ -9,11 +9,15 @@ Run one script from the project folder:
 
 **Linux / macOS**
 ```bash
+git clone https://github.com/n-n06/data-collection-final.git
+cd data-collection-final
 bash scripts/setup.sh
 ```
 
 **Windows (PowerShell)**
 ```powershell
+git clone https://github.com/n-n06/data-collection-final.git
+cd data-collection-final
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 ```
 
