@@ -39,7 +39,7 @@ with DAG(
     default_args=default_args,
     start_date=datetime(2026, 11, 29, 0, 0, 0),
     schedule="@daily",
-    catchup=True, # run backfills
+    catchup=False, # run backfills
     max_active_runs=1,
     tags=["vocadb", "scraping"],
 ) as dag:

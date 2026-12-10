@@ -2,6 +2,62 @@
 
 Scrapes Vocaloid albums from [VocaDB](https://vocadb.net), cleans them and loads them into PostgreSQL, orchestrated daily by Apache Airflow.
 
+## Quick setup (recommended)
+The only requirement is **Docker** (Docker Desktop on Windows/macOS, Docker Engine on Linux). Everything else runs in containers.
+
+Run one script from the project folder:
+
+**Linux / macOS**
+```bash
+bash scripts/setup.sh
+```
+
+**Windows (PowerShell)**
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+```
+
+The script does every step automatically:
+1. checks that Docker and Docker Compose are installed and starts Docker if it is not running
+2. creates `.env` from `.env.example` (or adds missing settings to an existing one) and checks that it is consistent
+3. sets `AIRFLOW_UID` to your user id (50000 on Windows)
+4. creates `logs/` and `data/` and fixes their owner if needed
+5. picks free ports if 8080 or 5432 are already used
+6. builds the image and starts PostgreSQL + Airflow (`docker compose up -d --build`, 5-10 minutes the first time)
+7. checks that both databases exist
+8. waits until the Airflow UI, the scheduler and the DAG are ready
+9. waits for the first DAG run and checks that the `albums` table has data
+
+At the end it prints a green **SETUP COMPLETE** banner with the Airflow URL. If anything goes wrong, it stops with a red **SETUP FAILED** banner that says which step failed and how to fix it.
+
+| Setting | Value |
+|---|---|
+| Airflow UI | http://localhost:8080 (the script prints the port if it had to change it) |
+| Airflow login | `admin` / `admin` |
+| PostgreSQL | `localhost:5432`, user `airflow`, password `airflow` |
+
+Options: `--reset` / `-Reset` deletes the containers and the database first (fresh start), `--no-wait` / `-NoWait` skips waiting for the first DAG run. Running the script again is safe.
+
+Stop everything with `docker compose down` (add `-v` to also delete the database).
+
+> During presentation, I used catchup=True to enable backfills, but since running it now would cause >10 DAG runs, I set it to False 
+
+### Manual setup (alternative)
+```bash
+cp .env.example .env                       # the default values work as they are
+sed -i "s/^AIRFLOW_UID=.*/AIRFLOW_UID=$(id -u)/" .env   # on macOS: sed -i ''  ; on Windows: AIRFLOW_UID=50000
+mkdir -p logs data
+docker compose up -d --build
+```
+Then open http://localhost:8080 and log in with `admin` / `admin`. The DAG `vocadb_albums_pipeline` is unpaused on startup and runs immediately. If `airflow-init` fails with `PermissionError`, run `sudo chown -R $(id -u):$(id -g) logs data` and start again.
+
+### Useful commands
+```bash
+docker compose exec airflow-scheduler airflow dags trigger vocadb_albums_pipeline      # start another run
+docker compose exec airflow-scheduler airflow dags list-runs -d vocadb_albums_pipeline # list runs
+docker compose exec postgres psql -U airflow -d vocadb_albums -c "SELECT COUNT(*) FROM albums;"
+```
+
 ## Website
 VocaDB is a community database of Vocaloid and other voice-synthesizer music. Its search page is a JavaScript single-page app: the album table is rendered in the browser and pages are switched with the pagination buttons without reloading the page. The scraper uses headless Chromium (Playwright) to open the album search sorted by total rating, reads the table and clicks **Next** until 300 albums are collected. For each album it collects the name, English name, producers, vocalists, disc type, release date, event, rating and number of votes.
 
@@ -15,47 +71,11 @@ sql/schema.sql           table schema
 docker/init-db.sql       creates the scraped data database
 docker-compose.yml       Postgres + Airflow (webserver, scheduler)
 analysis/analysis.ipynb  analysis of the cleaned dataset
+scripts/setup.sh         one-command setup for Linux / macOS
+scripts/setup.ps1        one-command setup for Windows
 ```
 
-## Running the pipeline
-Requirements: Docker with Docker Compose (DVC is optional, see below).
-
-1. Create `.env` from the template and replace every `change_me`:
-   ```bash
-   cp .env.example .env
-   openssl rand -hex 16   # use for POSTGRES_PASSWORD / VOCADB_DB_PASSWORD (same value) and in SQL_ALCHEMY_CONN
-   openssl rand -hex 32   # use for AIRFLOW__WEBSERVER__SECRET_KEY
-   ```
-   Set `AIRFLOW_UID` to the output of `id -u`.
-
-2. Build and start everything:
-   ```bash
-   docker compose up -d --build
-   ```
-   The first build takes a few minutes (Chromium is installed into the Airflow image).
-
-#### Troubleshooting
-   If `airflow-init` fails with `PermissionError`, the `logs/` or `data/` folder is owned by root (Docker creates missing mount folders as root) or `AIRFLOW_UID` does not match `id -u`. Fix the ownership and start again:
-   ```bash
-   docker compose down
-   sudo chown -R $(id -u):$(id -g) logs data
-   docker compose up -d
-   ```
-
-3. Open http://localhost:8080 (login from `_AIRFLOW_WWW_USER_USERNAME` / `_AIRFLOW_WWW_USER_PASSWORD` in `.env`, `admin` / `admin` by default). The DAG `vocadb_albums_pipeline` is unpaused on startup and immediately runs once. To start another run:
-   ```bash
-   docker compose exec airflow-scheduler airflow dags trigger vocadb_albums_pipeline
-   ```
-
-4. Check the result:
-   ```bash
-   docker compose exec airflow-scheduler airflow dags list-runs -d vocadb_albums_pipeline
-   docker compose exec postgres psql -U airflow -d vocadb_albums -c "SELECT COUNT(*) FROM albums;"
-   ```
-
-Stop with `docker compose down` (add `-v` to also delete the database).
-
-### Running steps manually
+## Running steps manually
 Each step can be run on its own inside the container:
 ```bash
 docker compose exec airflow-scheduler python -m src.scraper
@@ -67,7 +87,7 @@ docker compose exec airflow-scheduler python -m src.loader
 - `data/raw_albums.json` — 300 raw records (30 pages × 10 albums)
 - `data/clean_albums.csv` — 300 unique albums after cleaning
 - table `albums` in the `vocadb_albums` database with the same rows
-- task logs in `logs/dag_id=vocadb_albums_pipeline/`
+- task logs in `logs/dag_id=vocadb_albums_pipeline/run_id=.../task_id=.../attempt=1.log` (committed to the repo as proof of the runs; `:` in run ids is replaced with `-` so the paths are valid on Windows)
 
 ## Data versioning (DVC)
 `data/clean_albums.csv` is versioned with [DVC](https://dvc.org) instead of git: git only stores the small pointer file `data/clean_albums.csv.dvc`, and the CSV versions live in the local DVC cache (`.dvc/cache`).
